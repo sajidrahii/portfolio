@@ -129,3 +129,53 @@ html.js .card.project.is-entering{ animation: card-pop .7s cubic-bezier(.3, .7, 
     html.js .card.project.is-entering, .chip[aria-pressed="true"], .flow__detail > *, dialog.case[open]:not(.is-closing){ animation: none !important; }
     :is(.btn, .pill-link, .card, .storycard, .chip, .shot, .flow__node, .theme-switch__btn, .dock__btn, .lb__btn, .case__close):hover{ transform: none; }
 }
+
+/* ---------- 4. Semester project cards: course (left) + project (right) on one card ---------- */
+/* one card per row; the board is tall enough for 2 cards + a sliver of the 3rd, the rest scrolls */
+.board--semester .project-scroller{
+    --sem-h: 240px;
+    grid-template-columns: 1fr;
+    grid-auto-rows: var(--sem-h);
+    max-height: calc(var(--sem-h) * 2 + var(--space-3) + var(--pad) * 2 + 40px);
+}
+@media (min-width: 521px){ .semester .project__media{ flex-basis: 26%; } }
+.semester .project__body{
+    display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: var(--space-3);
+}
+
+.sem__course{
+    display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; min-width: 0;
+    padding-right: var(--space-3); border-right: 1px solid var(--line); overflow: hidden;
+}
+.sem__course .sem__name{ font: 600 .95rem/1.25 var(--font-display); color: var(--text-primary); }
+.sem__course .sem__details{
+    margin: 0; max-width: none; font-size: .82rem; color: var(--text-secondary);
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.sem__course .sem__meta{ margin-top: auto; font-size: .74rem; font-family: var(--font-display); }
+
+.sem__project{ display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+
+@media (max-width: 900px){
+    .board--semester .project-scroller{ grid-auto-rows: auto; max-height: 80vh; }
+    .semester .project__body{ grid-template-columns: 1fr; }
+    .sem__course{ padding: 0 0 var(--space-2); border-right: 0; border-bottom: 1px solid var(--line); overflow: visible; }
+}
+
+/* inside the case-study panel: the same course block, shown in full */
+.case__block .sem__course{
+    padding: 1.1rem 1.25rem; background: var(--panel-2);
+    border: 1px solid var(--line); border-radius: var(--radius-m); overflow: visible;
+}
+.case__block .sem__course .sem__details{ display: block; -webkit-line-clamp: unset; overflow: visible; font-size: .92rem; }
+.case__block .sem__course .sem__meta{ margin-top: .3rem; }
+
+/* pictures inside the case-study panel (optional `images` in cases.js) */
+.case__gallery{ display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-2); }
+.case__fig{ margin: 0; display: flex; flex-direction: column; gap: .5rem; }
+.case__figimg{
+    position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+    background: var(--void); border: 1px solid var(--line); border-radius: var(--radius-m);
+}
+.case__figimg img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.case__fig figcaption{ font: .72rem var(--font-display); color: var(--text-tertiary); }

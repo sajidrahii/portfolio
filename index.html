@@ -12,10 +12,10 @@
         })();
     </script>
     <script>
-        /* theme: set before first paint so there is no flash. pref = light | dark | system */
+        /* theme: set before first paint so there is no flash. pref = light | dark | doomsday | system */
         (function(){
             var d = document.documentElement, p = 'system';
-            try { var v = localStorage.getItem('sr-theme'); if (v === 'light' || v === 'dark') p = v; } catch (e) {}
+            try { var v = localStorage.getItem('sr-theme'); if (v === 'light' || v === 'dark' || v === 'doomsday') p = v; } catch (e) {}
             d.setAttribute('data-theme-pref', p);
             d.setAttribute('data-theme', p === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : p);
         })();
@@ -93,6 +93,9 @@
                     </button>
                     <button type="button" class="theme-switch__btn" data-theme-set="dark" aria-pressed="false" aria-label="Dark theme" title="Dark">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    </button>
+                    <button type="button" class="theme-switch__btn" data-theme-set="doomsday" aria-pressed="false" aria-label="Doomsday theme" title="Doomsday">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8 8 0 0 0-8 8c0 2.6 1.2 4.4 3 5.6V20h10v-3.4c1.8-1.2 3-3 3-5.6a8 8 0 0 0-8-8z"/><circle cx="9" cy="11.5" r="1.4"/><circle cx="15" cy="11.5" r="1.4"/><path d="M10.5 20v-2.5M13.5 20v-2.5"/></svg>
                     </button>
                 </div>
 
@@ -294,8 +297,6 @@
                         </div>
                     </article>
 
-
-
                 </div>
             </div>
         
@@ -346,6 +347,102 @@
                             </div>
                         </div>
                     </article>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEMESTER PROJECTS: one card = one course + the project built for it.
+                 The board shows the first two cards; the rest scroll inside the board.
+                 TO ADD ONE: copy a whole <article class="card project semester"> block, paste it at the end of the
+                 scroller, then add an entry with the same data-case key in cases.js. Delete the extra template cards you don't need. -->
+            <div class="subsection" id="semester">
+                <div class="subhead">
+                    <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>$ ls ./semester-projects</p>
+                    <div class="section-header__row">
+                        <h3 class="subhead__title">Semester Project</h3>
+                        <span class="project-count" id="semesterCount"></span>
+                    </div>
+                    <p class="body-copy">Projects from my university courses. Each card shows the course and the project built for it.</p>
+                </div>
+
+                <div class="project-board board--semester" data-count="semesterCount">
+                    <div class="project-scroller" tabindex="0" role="region" aria-label="Semester projects, scrollable list">
+
+                        <article class="card project semester" data-cat="semester">
+                            <div class="project__media">
+                                <!-- <img src="assets/semester/project-1/cover.jpg" alt="Project name preview" loading="lazy"> -->
+                                <span class="project__badge" aria-hidden="true">Case study</span>
+                            </div>
+                            <div class="project__body">
+                                <!-- left: the course -->
+                                <div class="sem__course">
+                                    <span class="tag tag--amber">PROG 102</span>
+                                    <p class="muted sem__name">Structured Programming Language with Ansi C</p>
+                                    <p class="body-copy sem__details">Course details: Basic of C prgramming language.</p>
+                                    <p class="muted sem__meta">· Level 1 Term 1, 2023</p>
+                                </div>
+                                <!-- right: the project -->
+                                <div class="sem__project">
+                                    <h3><button type="button" class="case-open" data-case="semester-project-1" aria-haspopup="dialog">Project name</button></h3>
+                                    <p class="body-copy project__desc">The project covers </p>
+                                    <ul class="tag-list"><li>Tag</li><li>Tag</li></ul>
+                                    <div class="project__links">
+                                        <!-- <a class="view-cert" href="#" target="_blank" rel="noopener">Source code <img src="assets/icons/arrow_outward.png" alt="" aria-hidden="true"></a> -->
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="card project semester" data-cat="semester">
+                            <div class="project__media">
+                                <!-- <img src="assets/semester/project-2/cover.jpg" alt="Project name preview" loading="lazy"> -->
+                                <span class="project__badge" aria-hidden="true">Case study</span>
+                            </div>
+                            <div class="project__body">
+                                <!-- left: the course -->
+                                <div class="sem__course">
+                                    <span class="tag tag--amber">Course code</span>
+                                    <p class="muted sem__name">Course name</p>
+                                    <p class="body-copy sem__details">Course details: what the course covers and what the semester project had to show.</p>
+                                    <p class="muted sem__meta">Semester, year · Instructor name · 0.0 credits</p>
+                                </div>
+                                <!-- right: the project -->
+                                <div class="sem__project">
+                                    <h3><button type="button" class="case-open" data-case="semester-project-2" aria-haspopup="dialog">Project name</button></h3>
+                                    <p class="body-copy project__desc">One or two lines explaining what this project does.</p>
+                                    <ul class="tag-list"><li>Tag</li><li>Tag</li></ul>
+                                    <div class="project__links">
+                                        <!-- <a class="view-cert" href="#" target="_blank" rel="noopener">Source code <img src="assets/icons/arrow_outward.png" alt="" aria-hidden="true"></a> -->
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="card project semester" data-cat="semester">
+                            <div class="project__media">
+                                <!-- <img src="assets/semester/project-3/cover.jpg" alt="Project name preview" loading="lazy"> -->
+                                <span class="project__badge" aria-hidden="true">Case study</span>
+                            </div>
+                            <div class="project__body">
+                                <!-- left: the course -->
+                                <div class="sem__course">
+                                    <span class="tag tag--amber">Course code</span>
+                                    <p class="muted sem__name">Course name</p>
+                                    <p class="body-copy sem__details">Course details: what the course covers and what the semester project had to show.</p>
+                                    <p class="muted sem__meta">Semester, year · Instructor name · 0.0 credits</p>
+                                </div>
+                                <!-- right: the project -->
+                                <div class="sem__project">
+                                    <h3><button type="button" class="case-open" data-case="semester-project-3" aria-haspopup="dialog">Project name</button></h3>
+                                    <p class="body-copy project__desc">One or two lines explaining what this project does.</p>
+                                    <ul class="tag-list"><li>Tag</li><li>Tag</li></ul>
+                                    <div class="project__links">
+                                        <!-- <a class="view-cert" href="#" target="_blank" rel="noopener">Source code <img src="assets/icons/arrow_outward.png" alt="" aria-hidden="true"></a> -->
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
 
                     </div>
                 </div>

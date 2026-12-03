@@ -91,6 +91,39 @@
       embed: { src: 'https://sajidrahii.github.io/cv-maker/', label: 'Load live preview' },
       // learned: ['Add what you learned here…'],
     },
+
+    /* ---- SEMESTER PROJECTS (template: replace the placeholder text) ----
+       Course details are read from the card itself (the .sem__course block in index.html),
+       so only the project part lives here. */
+    'semester-project-1': { 
+      title: 'Project name',
+      summary: 'Explain what the project is, how it works and what you built.',
+      // images: [
+      //   { src: 'assets/semester/project-1/01.jpg', caption: 'Caption' },
+      //   { src: 'assets/semester/project-1/02.jpg', caption: 'Caption' },
+      // ],
+      // learned: ['Lesson one', 'Lesson two'],
+    },
+
+    'semester-project-2': {
+      title: 'Project name',
+      summary: 'Explain what the project is, how it works and what you built.',
+      // images: [
+      //   { src: 'assets/semester/project-2/01.jpg', caption: 'Caption' },
+      //   { src: 'assets/semester/project-2/02.jpg', caption: 'Caption' },
+      // ],
+      // learned: ['Lesson one', 'Lesson two'],
+    },
+
+    'semester-project-3': {
+      title: 'Project name',
+      summary: 'Explain what the project is, how it works and what you built.',
+      // images: [
+      //   { src: 'assets/semester/project-3/01.jpg', caption: 'Caption' },
+      //   { src: 'assets/semester/project-3/02.jpg', caption: 'Caption' },
+      // ],
+      // learned: ['Lesson one', 'Lesson two'],
+    },
   };
 
   /* ------------------------------------------------------------
@@ -227,6 +260,22 @@
     return host;
   }
 
+  function buildImages(c) {
+    const grid = h('div', 'case__gallery');
+    c.images.forEach(im => {
+      const fig = h('figure', 'case__fig');
+      const box = h('div', 'case__figimg');
+      const img = document.createElement('img');
+      img.src = im.src; img.loading = 'lazy';
+      img.alt = im.alt || im.caption || c.title;
+      img.addEventListener('error', () => { box.classList.add('is-missing'); box.dataset.ph = 'Add ' + im.src; });
+      box.appendChild(img); fig.appendChild(box);
+      if (im.caption) fig.appendChild(h('figcaption', null, im.caption));
+      grid.appendChild(fig);
+    });
+    return block('Pictures', null, grid);
+  }
+
   function buildLearned(items) {
     const ul = h('ul', 'case__learned');
     items.forEach(t => ul.appendChild(h('li', null, t)));
@@ -277,8 +326,13 @@
       body.appendChild(row);
     }
 
+    // semester projects: show the course block that sits on the card
+    const course = card && card.querySelector('.sem__course');
+    if (course) body.appendChild(block('Course', null, course.cloneNode(true)));
+
     if (c.video) body.appendChild(buildVideo(c));
     if (c.embed) body.appendChild(buildEmbed(c));
+    if (c.images && c.images.length) body.appendChild(buildImages(c));
     if (c.flow) {
       flowHost = buildFlow(c.flow);
       body.appendChild(block('How it works', 'select a stage or run the pipeline', flowHost));

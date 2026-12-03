@@ -1,6 +1,6 @@
 /* ============================================================
    FEATURES — loads after style.css / animations.css / boot.css
-   1. Theme tokens (dark default, light override)
+   1. Theme tokens (dark default, light + doomsday overrides)
    2. Dock (theme switch + sound toggle)
    3. Drone
    4. Project cards → case-study trigger
@@ -91,6 +91,74 @@
 :root[data-theme="light"] .site-bg.is-on{ opacity: .6; }
 :root[data-theme="light"] .site-bg::after{ background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(243, 245, 250, .75), transparent 75%); }
 
+/* ------------------------------------------------------------
+   DOOMSDAY — "The Emerald Protocol"
+   Mystical green · dark arcane · cinematic.
+   Ratio: 75% dark surfaces / 15% emerald / 7% neutral type / 3% glow + gold.
+   Role mapping: --void = main bg · --panel = cards · --cyan = primary accent
+   (Mystic Emerald) · --violet = glow accent (Radiant Lime) · --amber = special
+   details (Ancient Gold). Everything that reads those tokens re-themes itself.
+   ------------------------------------------------------------ */
+:root[data-theme="doomsday"]{
+    color-scheme: dark;
+
+    --void: #050907;            /* Abyss Black       — main background */
+    --panel: #0d1912;           /*                   — card background */
+    --panel-2: #10251a;         /* Forest Shadow     — chips, inputs, tags */
+    --line: #1c3024;            /* Dark Border       — borders */
+    --line-bright: #0e542f;     /* Dark Emerald      — stronger borders, scrollbar */
+
+    --text-primary: #e6f2ea;    /* Ghost White */
+    --text-secondary: #82998b;  /* Muted Sage */
+    --text-tertiary: #52665a;   /* Ash Green */
+
+    --cyan: #00c875;            /* Mystic Emerald    — primary accent */
+    --cyan-dim: rgba(0, 200, 117, .12);
+    --violet: #8bffb0;          /* Radiant Lime      — magical glow accent */
+    --violet-dim: rgba(139, 255, 176, .10);
+    --amber: #a68a45;           /* Ancient Gold      — special details */
+    --amber-dim: rgba(166, 138, 69, .14);
+
+    --glow-cyan: 0 0 32px rgba(139, 255, 176, .18);
+    --glow-violet: 0 0 32px rgba(139, 255, 176, .16);
+
+    --hm-1: rgba(0, 200, 117, .22);
+    --hm-2: rgba(0, 200, 117, .45);
+    --hm-3: rgba(0, 200, 117, .72);
+    --hm-4: #00c875;
+    --chip-bg: rgba(5, 9, 7, .72);
+    --dock-bg: rgba(13, 25, 18, .84);
+    --icon-filter: none;
+}
+
+/* Emerald Atmosphere: #050907 → #091A12 → #050907 behind everything */
+:root[data-theme="doomsday"] body{
+    background-image:
+        radial-gradient(ellipse 70% 40% at 50% 0%, rgba(22, 122, 69, .16), transparent 70%),
+        linear-gradient(180deg, #050907 0%, #091a12 45%, #050907 100%);
+    background-color: var(--void);
+}
+
+/* places where style.css / motion.css hard-code the cyan or violet theme */
+:root[data-theme="doomsday"] #site-header{ background: rgba(5, 9, 7, .62); }
+:root[data-theme="doomsday"] .btn--primary:hover{ background: #8bffb0; }
+:root[data-theme="doomsday"] .eyebrow{ border-color: rgba(0, 200, 117, .28); }
+:root[data-theme="doomsday"] .tag--violet{ border-color: rgba(139, 255, 176, .30); }
+:root[data-theme="doomsday"] .tag--cyan{ border-color: rgba(0, 200, 117, .30); }
+:root[data-theme="doomsday"] .tag--amber{ border-color: rgba(166, 138, 69, .35); }
+:root[data-theme="doomsday"] .card:hover{ border-color: rgba(0, 200, 117, .40); }
+:root[data-theme="doomsday"] .project:hover{ box-shadow: 0 0 0 1px rgba(0, 200, 117, .25), 0 10px 24px rgba(0, 200, 117, .10); }
+:root[data-theme="doomsday"] .shot:hover{ border-color: rgba(0, 200, 117, .40); }
+:root[data-theme="doomsday"] .lb__btn:hover{ background: rgba(0, 200, 117, .18); border-color: #8bffb0; color: #8bffb0; }
+:root[data-theme="doomsday"] .eyebrow--violet{ border-color: rgba(139, 255, 176, .30); }
+:root[data-theme="doomsday"] .board--vibe .project__badge{ border-color: rgba(139, 255, 176, .35); }
+:root[data-theme="doomsday"] .board--vibe .project:hover{ border-color: rgba(139, 255, 176, .45); box-shadow: 0 0 0 1px rgba(139, 255, 176, .25), 0 10px 24px rgba(139, 255, 176, .10); }
+
+/* animated background artwork (colours come from the tokens; only the literals need help) */
+:root[data-theme="doomsday"] .site-bg{ background: radial-gradient(rgba(0, 200, 117, .08) 1px, transparent 1.2px) 0 0 / 30px 30px; }
+:root[data-theme="doomsday"] .site-bg::after{ background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(5, 9, 7, .6), transparent 75%); }
+:root[data-theme="doomsday"] .site-bg #bsBeam stop{ stop-color: #00c875; }
+
 /* the boot screen is a terminal: it stays dark in every theme */
 .boot{
     --panel: #0d1017; --panel-2: #10141f; --line: #1c2230; --line-bright: #2a3244;
@@ -142,7 +210,9 @@ html.booting .theme-switch{ opacity: 0; pointer-events: none; }
 }
 :root[data-theme-pref="system"] .theme-switch__thumb{ translate: calc((var(--sz) + var(--gap)) * 1) 0; }
 :root[data-theme-pref="dark"] .theme-switch__thumb{ translate: calc((var(--sz) + var(--gap)) * 2) 0; }
+:root[data-theme-pref="doomsday"] .theme-switch__thumb{ translate: calc((var(--sz) + var(--gap)) * 3) 0; }
 :root[data-theme="light"] .theme-switch__thumb{ border-color: rgba(6, 122, 112, .45); }
+:root[data-theme="doomsday"] .theme-switch__thumb{ border-color: rgba(0, 200, 117, .45); }
 
 .theme-switch__btn{
     position: relative; z-index: 1;
@@ -244,6 +314,7 @@ html.booting .dock{ opacity: 0; pointer-events: none; }
     transition: background .3s var(--ease), color .3s var(--ease);
 }
 :root[data-theme="light"] .project__badge{ border-color: rgba(6, 122, 112, .35); }
+:root[data-theme="doomsday"] .project__badge{ border-color: rgba(0, 200, 117, .35); }
 .project:hover .project__badge{ background: var(--cyan); color: var(--void); }
 
 /* ============================================================
